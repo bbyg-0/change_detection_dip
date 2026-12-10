@@ -1,0 +1,89 @@
+LAPORAN FASE 5 - EVALUASI KUANTITATIF TERHADAP GROUND TRUTH
+====================================================================================
+Sumber label : H:\change_detection_dip\labels\L1_labels.csv
+Total sampel : 320  (berubah[1]=107, tidak[0]=195, ragu[u]=18, kosong=0)
+Sampel valid : 302 (label 'u' dan kosong dikecualikan dari OA/Kappa)
+
+DISTRIBUSI LABEL PER KOTA
+------------------------------------------------------------------------------------
+Kota                Total  Berubah(1)   Tidak(0)   Ragu(u)   Valid
+Arcata                 64          33         23         8      56
+Blue Lake              64          20         40         4      60
+McKinleyville          64          26         34         4      60
+Trinidad               64           4         58         2      62
+Tyee City              64          24         40         0      64
+
+A. EVALUASI GABUNGAN 5 KOTA (Eq. 17 — Zhao et al., 2020)
+------------------------------------------------------------------------------------
+Metode                         TP   TN   FP   FN   FA(%)   TE(%)   OA(%)    Kappa
+Log-ratio + K&I Gaussian       22  173   22   85   11.28   35.43   64.57   0.1070
+Omnibus + Signifikansi 5%      40  148   47   67   24.10   37.75   62.25   0.1387
+Omnibus + Signifikansi 1%       9  189    6   98    3.08   34.44   65.56   0.0662
+Omnibus + CFAR (pfa=1e-2)      25  169   26   82   13.33   35.76   64.24   0.1137
+Omnibus + K&I Gaussian         35  161   34   72   17.44   35.10   64.90   0.1661
+Omnibus + K&I Weibull          24  171   24   83   12.31   35.43   64.57   0.1156
+Omnibus + K&I Gamma            18  179   16   89    8.21   34.77   65.23   0.1019
+
+B. ESTIMASI OA BERBOBOT STRATUM (Olofsson et al., 2014; W_bg=0.95, W_top5=0.05)
+------------------------------------------------------------------------------------
+Metode                         OA_w(%)    SE(%)   ±95%CI   n_bg  n_top5
+Log-ratio + K&I Gaussian         67.49     2.94     5.76    230      72
+Omnibus + Signifikansi 5%        66.31     2.96     5.80    230      72
+Omnibus + Signifikansi 1%        68.04     2.93     5.74    230      72
+Omnibus + CFAR (pfa=1e-2)        67.07     2.95     5.78    230      72
+Omnibus + K&I Gaussian           66.53     2.97     5.82    230      72
+Omnibus + K&I Weibull            66.80     2.96     5.80    230      72
+Omnibus + K&I Gamma              67.63     2.94     5.76    230      72
+
+C. EVALUASI PER KOTA (Eq. 17 — Zhao et al., 2020)
+------------------------------------------------------------------------------------
+Kota: Arcata (N=56, Nc=33, Nu=23)
+  Metode                        TP  TN  FP  FN   FA(%)   TE(%)   OA(%)    Kappa
+  Log-ratio + K&I Gaussian       8  22   1  25    4.35   46.43   53.57   0.1718
+  Omnibus + Signifikansi 5%     12  18   5  21   21.74   46.43   53.57   0.1323
+  Omnibus + Signifikansi 1%      3  22   1  30    4.35   55.36   44.64   0.0398
+  Omnibus + CFAR (pfa=1e-2)      7  22   1  26    4.35   48.21   51.79   0.1448
+  Omnibus + K&I Gaussian        11  20   3  22   13.04   44.64   55.36   0.1803
+  Omnibus + K&I Weibull          7  22   1  26    4.35   48.21   51.79   0.1448
+  Omnibus + K&I Gamma            7  22   1  26    4.35   48.21   51.79   0.1448
+
+Kota: Blue Lake (N=60, Nc=20, Nu=40)
+  Metode                        TP  TN  FP  FN   FA(%)   TE(%)   OA(%)    Kappa
+  Log-ratio + K&I Gaussian       4  36   4  16   10.00   33.33   66.67   0.1176
+  Omnibus + Signifikansi 5%     12  33   7   8   17.50   25.00   75.00   0.4304
+  Omnibus + Signifikansi 1%      2  40   0  18    0.00   30.00   70.00   0.1290
+  Omnibus + CFAR (pfa=1e-2)      7  36   4  13   10.00   28.33   71.67   0.2817
+  Omnibus + K&I Gaussian         8  34   6  12   15.00   30.00   70.00   0.2703
+  Omnibus + K&I Weibull          6  36   4  14   10.00   30.00   70.00   0.2286
+  Omnibus + K&I Gamma            3  39   1  17    2.50   30.00   70.00   0.1562
+
+Kota: McKinleyville (N=60, Nc=26, Nu=34)
+  Metode                        TP  TN  FP  FN   FA(%)   TE(%)   OA(%)    Kappa
+  Log-ratio + K&I Gaussian       6  33   1  20    2.94   35.00   65.00   0.2203
+  Omnibus + Signifikansi 5%     10  29   5  16   14.71   35.00   65.00   0.2500
+  Omnibus + Signifikansi 1%      2  34   0  24    0.00   40.00   60.00   0.0863
+  Omnibus + CFAR (pfa=1e-2)      7  30   4  19   11.76   38.33   61.67   0.1626
+  Omnibus + K&I Gaussian        10  28   6  16   17.65   36.67   63.33   0.2180
+  Omnibus + K&I Weibull          7  30   4  19   11.76   38.33   61.67   0.1626
+  Omnibus + K&I Gamma            4  34   0  22    0.00   36.67   63.33   0.1709
+
+Kota: Trinidad (N=62, Nc=4, Nu=58)
+  Metode                        TP  TN  FP  FN   FA(%)   TE(%)   OA(%)    Kappa
+  Log-ratio + K&I Gaussian       1  56   2   3    3.45    8.06   91.94   0.2439
+  Omnibus + Signifikansi 5%      1  44  14   3   24.14   27.42   72.58   0.0038
+  Omnibus + Signifikansi 1%      1  57   1   3    1.72    6.45   93.55   0.3034
+  Omnibus + CFAR (pfa=1e-2)      1  55   3   3    5.17    9.68   90.32   0.1983
+  Omnibus + K&I Gaussian         1  55   3   3    5.17    9.68   90.32   0.1983
+  Omnibus + K&I Weibull          1  58   0   3    0.00    4.84   95.16   0.3841
+  Omnibus + K&I Gamma            1  58   0   3    0.00    4.84   95.16   0.3841
+
+Kota: Tyee City (N=64, Nc=24, Nu=40)
+  Metode                        TP  TN  FP  FN   FA(%)   TE(%)   OA(%)    Kappa
+  Log-ratio + K&I Gaussian       3  26  14  21   35.00   54.69   45.31  -0.2389
+  Omnibus + Signifikansi 5%      5  24  16  19   40.00   54.69   45.31  -0.1966
+  Omnibus + Signifikansi 1%      1  36   4  23   10.00   42.19   57.81  -0.0693
+  Omnibus + CFAR (pfa=1e-2)      3  26  14  21   35.00   54.69   45.31  -0.2389
+  Omnibus + K&I Gaussian         5  24  16  19   40.00   54.69   45.31  -0.1966
+  Omnibus + K&I Weibull          3  25  15  21   37.50   56.25   43.75  -0.2632
+  Omnibus + K&I Gamma            3  26  14  21   35.00   54.69   45.31  -0.2389
+
